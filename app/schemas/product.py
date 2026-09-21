@@ -66,8 +66,8 @@ class UpdateProductRequest(BaseModel):
             v = v.strip()
             # Проверяем, что строка без пробелов не пустая
             if not v:
-                raise ValueError("Category name cannot be empty string")
-        # Возвращаем значение
+                raise ValueError("Product name cannot be empty string")
+        # Возвращаем очищенное значение
         return v
 
 

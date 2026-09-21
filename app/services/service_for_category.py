@@ -52,7 +52,7 @@ def update_category(db: Session, category: UpdateCategoryRequest) -> GetCategory
             detail=f"Category with expected id '{category.id}' does not exist.",
         )
     # Проверить, есть ли категория с заданным названием, но с другим id
-    if category_repository.is_category_exists_except_id(
+    if category.name and category_repository.is_category_exists_except_id(
         db=db, id=category.id, name=category.name
     ):
         # Если категория с таким названием уже принадлежит другому id, выбрасываем исключение

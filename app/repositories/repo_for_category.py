@@ -105,8 +105,10 @@ def update_category(db: Session, category: UpdateCategoryRequest) -> Category:
     # Получаем категорию, которую следует изменить
     updated = db.query(Category).filter(Category.id == category.id).first()
     # Изменяем категорию
-    updated.name = category.name
-    updated.description = category.description
+    if category.name is not None:
+        updated.name = category.name
+    if category.description is not None:
+        updated.description = category.description
     return updated
 
 

@@ -43,18 +43,19 @@ class GetCategory(BaseModel):
 
 # Модель для изменения категории продукта в -> БД
 class UpdateCategoryRequest(BaseModel):
-    id: int | None = None
-    name: str = Field(..., max_length=100)
+    id: int = Field(..., gt=0)
+    name: str | None = Field(None, max_length=100)
     description: str | None = Field(None, max_length=255)
 
     # Валидатор для проверки корректности поля name
     @field_validator("name")
     # @classmethod
-    def name_must_be_not_empty(cls, v: str) -> str:
-        # Убираем пробелы по краям
-        v = v.strip()
-        # Проверяем, что строка не пустая
-        if not v:
-            raise ValueError("Category name cannot be empty")
+    def name_must_be_not_empty(cls, v: str) -> str | None:
+        # Если строка не None, убираем пробелы по краям
+        if v is not None:
+            v = v.strip()
+            # Проверяем, что строка без пробелов не пустая
+            if not v:
+                raise ValueError("Category name cannot be empty string")
         # Возвращаем очищенное значение
         return v
