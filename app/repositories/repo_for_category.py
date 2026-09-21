@@ -73,6 +73,7 @@ def get_all_categories(db: Session, text: str | None = None) -> list[Category]:
                 cast(Category.created_at, String).like(search_value),
             )
         )
+        .order_by(Category.id.asc())
         .all()
     )
     return results
@@ -95,7 +96,9 @@ def get_all_categories_by_fields(
         ]
         master_conditions.append(or_(*condition_by_description))
 
-    return db.query(Category).filter(*master_conditions).all()  # Протестировать !!!
+    return (
+        db.query(Category).filter(*master_conditions).order_by(Category.id.asc()).all()
+    )
 
 
 def update_category(db: Session, category: UpdateCategoryRequest) -> Category:
@@ -105,6 +108,15 @@ def update_category(db: Session, category: UpdateCategoryRequest) -> Category:
     updated.name = category.name
     updated.description = category.description
     return updated
+
+
+def delete_all_products(db: Session, id: int) -> Category:
+    # Получаем категорию, которую следует изменить
+    category = db.query(Category).filter(Category.id == id).first()
+    # Удаляем все продукты
+    category.products.clear()
+    # Возвращаем категорию без продуктов
+    return category
 
 
 def update_category_by_id(

@@ -96,7 +96,7 @@ def get_all_products(
         )
 
     # Возвращаем результат
-    return stmt.all()
+    return stmt.order_by(Product.id.asc()).all()
 
 
 def get_all_products_by_fields(
@@ -144,18 +144,23 @@ def get_all_products_by_fields(
     if category_filter and category_filter.ids:
         master_conditions.append(Product.category_id.in_(category_filter.ids))
 
-    return db.query(Product).filter(*master_conditions).all()
+    return db.query(Product).filter(*master_conditions).order_by(Product.id.asc()).all()
 
 
 def update_product(db: Session, product: UpdateProductRequest) -> Product:
     # Получаем продукт (товар), который следует изменить
     updated = db.query(Product).filter(Product.id == product.id).first()
     # Изменяем продукт (товар)
-    updated.name = product.name
-    updated.description = product.description
-    updated.price = product.price
-    updated.quantity = product.quantity
-    updated.category_id = product.category_id
+    if product.name is not None:
+        updated.name = product.name
+    if product.description is not None:
+        updated.description = product.description
+    if product.price is not None:
+        updated.price = product.price
+    if product.quantity is not None:
+        updated.quantity = product.quantity
+    if product.category_id is not None:
+        updated.category_id = product.category_id
     return updated
 
 

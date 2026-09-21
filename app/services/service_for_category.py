@@ -69,6 +69,24 @@ def update_category(db: Session, category: UpdateCategoryRequest) -> GetCategory
     return updated
 
 
+def delete_all_products(db: Session, id: int) -> GetCategory:
+    # Проверить, есть ли категория с таким id
+    if not category_repository.is_category_exists(db=db, id=id):
+        # Если категория отсутствует, выбрасываем исключение
+        raise HTTPException(
+            status_code=404,
+            detail=f"Category with expected id '{id}' does not exist.",
+        )
+
+    # Иначе удалить из категории все продукты
+    category = category_repository.delete_all_products(db, id)
+    db.commit()
+    db.refresh(category)
+
+    # Вернуть измененную категорию
+    return category
+
+
 def update_category_by_id(
     db: Session, id: int, category: CreateOrUpdateCategoryRequest
 ) -> GetCategory:

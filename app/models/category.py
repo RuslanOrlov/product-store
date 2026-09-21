@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 class Category(Base):
-    __tablename__ = "category"
+    __tablename__ = "categories"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(
@@ -31,6 +31,7 @@ class Category(Base):
         "Product",
         back_populates="category",
         uselist=True,
+        cascade="all, delete-orphan"
     )
 
     created_at: Mapped[datetime] = mapped_column(

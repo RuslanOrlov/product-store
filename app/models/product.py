@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
 
 class Product(Base):
-    __tablename__ = "product"
+    __tablename__ = "products"
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(
@@ -30,7 +30,7 @@ class Product(Base):
 
     price: Mapped[Decimal] = mapped_column(nullable=False)
     quantity: Mapped[int] = mapped_column(nullable=False)
-    category_id: Mapped[int] = mapped_column(ForeignKey("category.id"), nullable=False)
+    category_id: Mapped[int] = mapped_column(ForeignKey("categories.id"), nullable=False)
 
     category: Mapped[Category] = relationship(
         "Category",

@@ -86,8 +86,9 @@ def update_product(db: Session, product: UpdateProductRequest) -> GetProduct:
             status_code=404,
             detail=f"Product with expected id '{product.id}' does not exist.",
         )
+
     # Проверить, есть ли продукт (товар) с таким же названием, но с другим id
-    if product_repository.is_product_exists_except_id(
+    if product.name and product_repository.is_product_exists_except_id(
         db=db, id=product.id, name=product.name
     ):
         # Если продукт (товар) с таким названием уже принадлежит другому id, выбрасываем исключение
@@ -97,7 +98,9 @@ def update_product(db: Session, product: UpdateProductRequest) -> GetProduct:
         )
 
     # Проверить, есть ли категория с необходимым id в БД
-    if not category_repository.is_category_exists(db=db, id=product.category_id):
+    if product.category_id and not category_repository.is_category_exists(
+        db=db, id=product.category_id
+    ):
         # Если категории с необходимым id нет, выбрасываем исключение
         raise HTTPException(
             status_code=404,

@@ -26,7 +26,9 @@ def get_all_categories_by_fields(
     description_filter: list[str] | None = Query(None),  # noqa: B008
     db: Session = Depends(get_db),  # noqa: B008
 ) -> list[GetCategory]:
-    return category_service.get_all_categories_by_fields(db, name_filter, description_filter)
+    return category_service.get_all_categories_by_fields(
+        db, name_filter, description_filter
+    )
 
 
 @router.post("/create")
@@ -52,6 +54,14 @@ def update_category_by_id(
     db: Session = Depends(get_db),  # noqa: B008
 ) -> GetCategory:
     return category_service.update_category_by_id(db, id, category)
+
+
+@router.get("/{id}/delete-all-products")
+def delete_all_products(
+    category_id: int,
+    db: Session = Depends(get_db),  # noqa: B008
+) -> GetCategory:
+    return category_service.delete_all_products(db, category_id)
 
 
 @router.get("/{id}/delete")
