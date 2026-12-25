@@ -59,7 +59,7 @@ def get_category_by_name(db: Session, name: str) -> Category:
 def get_all_categories(db: Session, text: str | None = None) -> list[Category]:
     # Получаем все категории, если условие НЕ задано
     if text is None or len(text) == 0:
-        return db.query(Category).all()
+        return db.query(Category).order_by(Category.id.asc()).all()
 
     # Получаем категории по условию, если оно задано
     search_value = f"%{text}%"
