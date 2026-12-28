@@ -18,7 +18,7 @@ def is_category_exists(
             is not None
         )
     # Проверяем существует ли категория с заданным именем
-    if name is not None:
+    elif name is not None:
         return get_category_by_name(db, name) is not None
     # Проверяем существует ли категория с заданным id
     elif id is not None:
