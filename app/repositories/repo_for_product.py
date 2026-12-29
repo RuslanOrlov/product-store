@@ -91,7 +91,7 @@ def get_all_products(
         stmt = stmt.join(Product.category).filter(
             or_(
                 Category.name.ilike(f"%{category_name}%"),
-                # Category.description.ilike(f"%{category_name}%"),
+                Category.description.ilike(f"%{category_name}%"),
             )
         )
 
