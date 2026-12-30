@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 from datetime import datetime
+from decimal import Decimal
 from app.database import Base
 from sqlalchemy import DateTime, ForeignKey, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
@@ -9,8 +12,6 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from app.models.cart import Cart
     from app.models.product import Product
-
-from decimal import Decimal
 
 
 class Item(Base):
@@ -34,11 +35,10 @@ class Item(Base):
     )
     product: Mapped[Product] = relationship(
         "Product",
-        back_populates="items",
         uselist=False,
     )
 
-    purchase_price: Mapped[Decimal] = mapped_column(nullable=False)
+    item_price: Mapped[Decimal] = mapped_column(nullable=False)
     quantity: Mapped[int] = mapped_column(nullable=False)
     total: Mapped[Decimal] = mapped_column(nullable=False)
 
