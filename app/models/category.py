@@ -17,11 +17,13 @@ class Category(Base):
     __tablename__ = "categories"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+
     name: Mapped[str] = mapped_column(
         String(100),
         nullable=False,
         unique=True,
     )
+
     description: Mapped[str | None] = mapped_column(
         String(255),
         nullable=True,
@@ -31,11 +33,17 @@ class Category(Base):
         "Product",
         back_populates="category",
         uselist=True,
-        cascade="all, delete-orphan"
+        cascade="all, delete-orphan",
     )
 
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         default=func.now(),
         nullable=False,
+    )
+
+    updated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        onupdate=func.now(),
+        nullable=True,
     )

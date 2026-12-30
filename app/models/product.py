@@ -18,11 +18,13 @@ class Product(Base):
     __tablename__ = "products"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+
     name: Mapped[str] = mapped_column(
         String(100),
         nullable=False,
         unique=True,
     )
+
     description: Mapped[str | None] = mapped_column(
         String(255),
         nullable=True,
@@ -30,7 +32,10 @@ class Product(Base):
 
     price: Mapped[Decimal] = mapped_column(nullable=False)
     quantity: Mapped[int] = mapped_column(nullable=False)
-    category_id: Mapped[int] = mapped_column(ForeignKey("categories.id"), nullable=False)
+
+    category_id: Mapped[int] = mapped_column(
+        ForeignKey("categories.id"), nullable=False
+    )
 
     category: Mapped[Category] = relationship(
         "Category",
@@ -42,4 +47,10 @@ class Product(Base):
         DateTime(timezone=True),
         default=func.now(),
         nullable=False,
+    )
+
+    updated_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        onupdate=func.now(),
+        nullable=True,
     )
