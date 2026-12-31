@@ -13,52 +13,27 @@ class CreateOrUpdateCartRequest(BaseModel):
     discount_amount: int = Field(ge=0)
     final_total: Decimal = Field(ge=0)
 
-    # Остановился здесь
-
 
 # Модель для возврата корзины продуктов <- из БД
-class GetCart(BaseModel):
+class GetCartRequest(BaseModel):
     id: int | None = None
-    name: str = Field(..., max_length=100)
-    description: str | None = Field(None, max_length=255)
-    price: Decimal = Field(..., gt=0)
-    quantity: int = Field(..., ge=0)
-    # category_id: int
-    category: GetCategory
-    created_at: datetime
+    items: list[GetItemRequest] | None = None
 
-    # Валидатор для проверки корректности поля name
-    @field_validator("name")
-    def name_must_be_not_empty(cls, v: str) -> str:
-        # Убираем пробелы по краям
-        v = v.strip()
-        # Проверяем, что строка не пустая
-        if not v:
-            raise ValueError("Category name cannot be empty")
-        # Возвращаем очищенное значение
-        return v
+    is_completed: bool = Field()
+    discount_amount: int = Field(ge=0)
+    final_total: Decimal = Field(ge=0)
+
+    created_at: datetime
+    updated_at: datetime
 
 
 # Модель для изменения корзины продуктов -> в БД
 class UpdateCartRequest(BaseModel):
     id: int = Field(..., gt=0)
-    name: str | None = Field(None, max_length=100)
-    description: str | None = Field(None, max_length=255)
-    price: Decimal | None = Field(None, gt=0)
-    quantity: int | None = Field(None, ge=0)
-    category_id: int | None = Field(None, gt=0)
 
-    # Валидатор для проверки корректности поля name
-    @field_validator("name")
-    def name_must_be_not_empty(cls, v: str) -> str | None:
-        # Если строка не None, убираем пробелы по краям
-        if v is not None:
-            v = v.strip()
-            # Проверяем, что строка без пробелов не пустая
-            if not v:
-                raise ValueError("Product name cannot be empty string")
-        # Возвращаем очищенное значение
-        return v
+    is_completed: bool = Field()
+    discount_amount: int | None = Field(None, ge=0)
+    final_total: Decimal | None = Field(None, gt=0)
 
 
 # Модель для передачи параметра фильтрации по полю price
